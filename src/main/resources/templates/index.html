@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ConnectSphere</title>
+    <link rel="icon" href="/assets/mark.svg" />
+    <link rel="stylesheet" href="/assets/style.css" />
+    <script src="/assets/stomp.js" defer></script>
+    <script type="module" src="/assets/app.js"></script>
+  </head>
+  <body>
+    <div th:if="${signedIn}" id="shell">
+      <aside id="rail">
+        <a class="brand" href="#home"
+          ><img src="/assets/mark.svg" alt="" />ConnectSphere</a
+        >
+        <nav></nav>
+        <div id="account"></div>
+      </aside>
+      <div id="workspace">
+        <header>
+          <button class="mobile" data-action="menu" aria-label="Menu">
+            <svg><use href="/assets/icons.svg#list" /></svg>
+          </button>
+          <form id="search" role="search">
+            <svg><use href="/assets/icons.svg#search" /></svg
+            ><input
+              type="search"
+              aria-label="Search ConnectSphere"
+              placeholder="Search ConnectSphere"
+              maxlength="100"
+            />
+          </form>
+          <div id="tools"></div>
+        </header>
+        <main id="view" tabindex="-1"></main>
+      </div>
+    </div>
+    <main th:unless="${signedIn}" id="auth">
+      <section class="intro">
+        <a class="brand" href="/"
+          ><img src="/assets/mark.svg" alt="" />ConnectSphere</a
+        >
+        <div>
+          <h1>Find your people.<br />Share your world.</h1>
+          <p>
+            A place for the ideas, conversations and communities you care about.
+          </p>
+          <ul>
+            <li>Follow people who inspire you</li>
+            <li>Share updates with your community</li>
+            <li>Stay in touch with private messages</li>
+          </ul>
+        </div>
+        <div class="orbits" aria-hidden="true">
+          <i></i><i></i><i></i><i></i>
+        </div>
+      </section>
+      <section id="access"></section>
+    </main>
+    <dialog id="modal"></dialog>
+    <div id="toast" role="status"></div>
+    <noscript>Enable JavaScript to use ConnectSphere.</noscript>
+  </body>
+</html>

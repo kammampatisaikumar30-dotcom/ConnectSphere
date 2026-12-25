@@ -1,0 +1,9 @@
+target/
+apache-maven-*/
+maven.zip
+*.log
+.env
+.idea/
+*.iml
+.mysql-test/
+reference-images/*
